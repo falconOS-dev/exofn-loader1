@@ -21,7 +21,7 @@
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD reason, LPVOID) {
     if (reason == DLL_PROCESS_ATTACH) {
         DisableThreadLibraryCalls(hModule);
-        LoadLibraryW(L"Starfall.dll");
+        LoadLibraryW(L"Reboot.dll");
     }
     return TRUE;
 }
