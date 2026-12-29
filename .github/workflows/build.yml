@@ -1,0 +1,20 @@
+name: Build version.dll
+on: workflow_dispatch
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup MSVC x64
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile version.dll
+        run: cl /LD /O2 /MT loader.cpp /Fe:version.dll
+
+      - name: Upload version.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: version-proxy-dll
+          path: version.dll
